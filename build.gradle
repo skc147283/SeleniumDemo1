@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.11.1'
+}
+
+group 'com.example'
+version '1.0-SNAPSHOT'
+
+sourceCompatibility = '11'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenium
+    implementation 'org.seleniumhq.selenium:selenium-java:4.14.0'
+
+    // WebDriverManager
+    implementation 'io.github.bonigarcia:webdrivermanager:5.5.1'
+
+    // Cucumber (use a released version available on Maven Central)
+    testImplementation 'io.cucumber:cucumber-java:7.15.0'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.15.0'
+
+    // JUnit Jupiter (JUnit 5)
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.3'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.3'
+
+    // ExtentReports (make available on test classpath)
+    testImplementation 'com.aventstack:extentreports:5.0.9'
+
+    // Assertion helper (optional)
+    testImplementation 'org.assertj:assertj-core:3.24.2'
+
+    // Allure Reports
+    testImplementation 'io.qameta.allure:allure-cucumber7-jvm:2.21.0'
+    testImplementation 'io.qameta.allure:allure-junit-platform:2.21.0'
+    testImplementation 'io.qameta.allure:allure-java-commons:2.21.0'
+
+    // SLF4J for logging
+    testImplementation 'org.slf4j:slf4j-api:2.0.7'
+    testImplementation 'ch.qos.logback:logback-classic:1.4.11'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+allure {
+    version = '2.21.0'
+    autoconfigure = true
+    aspectjweaver = true
+}
+
